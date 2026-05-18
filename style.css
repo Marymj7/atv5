@@ -1,0 +1,82 @@
+/* Fundo da página inteira branco */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff; /* Fora do retângulo é tudo branco */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* O Retângulo com o fundo gradiente solicitado */
+.retangulo-container {
+    position: relative;
+    width: 600px;  /* Formato retangular */
+    height: 350px; 
+    background: linear-gradient(45deg, #d41e31, #491f8f); /* O gradiente aqui */
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(73, 31, 143, 0.3); /* Sombra suave roxa para combinar */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Posiciona o texto do lado direito */
+    padding: 40px;
+    box-sizing: border-box;
+    overflow: hidden; /* Mantém a imagem presa dentro dos limites do retângulo */
+    cursor: pointer;
+}
+
+/* Estilização da imagem (começa centralizada) */
+.imagem-heroina {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centraliza perfeitamente no meio */
+    height: 115%; 
+    width: auto;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 2; /* Fica por cima do texto */
+}
+
+/* Estilização do bloco de texto */
+.texto-info {
+    width: 52%; /* Ocupa a metade direita do retângulo */
+    color: #ffffff; /* Texto geral em branco */
+    opacity: 0; /* Começa invisível */
+    transform: translateX(25px); /* Leve recuo para o efeito de deslize */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 1;
+}
+
+/* Nome dela na cor branca (mesma cor do texto) */
+.texto-info h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.8rem;
+    color: #ffffff; /* Nome branco como solicitado */
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Parágrafo em branco */
+.texto-info p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #ffffff; 
+    opacity: 0.9; /* Uma leve transparência apenas para dar elegância à leitura */
+}
+
+/* --- EFEITO HOVER (MOUSE PASSOU POR CIMA DO RETÂNGULO) --- */
+
+/* 1. A imagem desliza para a esquerda, abrindo espaço */
+.retangulo-container:hover .imagem-heroina {
+    transform: translate(-85%, -50%) scale(0.95); 
+}
+
+/* 2. O texto e o nome (ambos brancos) aparecem na direita */
+.retangulo-container:hover .texto-info {
+    opacity: 1;
+    transform: translateX(0);
+}
